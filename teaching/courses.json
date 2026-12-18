@@ -3,6 +3,18 @@
   "note": "This file drives the Course Materials page. To add a slide deck: upload the file (PDF, PPTX, etc.) into teaching/files/<course>/, then add one entry to that course's \"materials\" list below. Small files (under ~4MB): use the Pages CMS admin panel. Larger files: upload via the github.com web UI, no size limit -- the CMS upload form caps out around 4.5MB. Both methods are documented in teaching/README.md. The page's 'Updated' date is derived automatically from the newest material date, so you do NOT need to touch the 'updated' field above (it's only a fallback shown when nothing has a date yet).",
   "courses": [
     {
+      "code": "IPE 381",
+      "title": "Measurement and Quality Control",
+      "term": "2026",
+      "description": "Lecture slides on measurement and quality control."
+    },
+    {
+      "code": "IPE 481",
+      "title": "Industrial Management",
+      "term": "2026",
+      "description": "Lecture slides on industrial management."
+    },
+    {
       "code": "IPE 331",
       "title": "Production Processes",
       "term": "2026",

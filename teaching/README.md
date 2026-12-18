@@ -64,7 +64,7 @@ description, then add materials to it as above.
 
 1. Go to **github.com/mhf08/fardin-portfolio**
 2. Open the course folder: `teaching/files/ipe331/`, `.../ipe332/`,
-   `.../ipe204/` or `.../ipe432/`
+   `.../ipe204/`, `.../ipe432/`, `.../ipe381/` or `.../ipe481/`
 3. **Add file → Upload files**, drag it in, **Commit changes**
 
 Spaces and capitals in the filename are fine (`IPE 331 Forging.pptx` works).
@@ -161,7 +161,7 @@ the site is affected.
 | Large file, over ~4 MB | GitHub web upload (Method B) |
 | Upload a file | `teaching/files/<course>/` → Add file → Upload files |
 | List it | `teaching/courses.json` → one `{ ... }` entry |
-| Course folders | ipe331, ipe332, ipe204, ipe432 |
+| Course folders | ipe381, ipe481, ipe331, ipe332, ipe204, ipe432 |
 | Live page | mostofahabibfardin.vercel.app/teaching/ |
 | Filename rule | any name; just match `"file"` exactly |
 | Comma rule | comma after every entry except the last |
