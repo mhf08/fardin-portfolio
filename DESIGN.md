@@ -150,8 +150,11 @@ immediately after About, because it is what the audience came for.
   file is `Mostofa-Habib-Fardin-CV.pdf` and `vercel.json` redirects the old
   `-Resume.pdf` path.
 
-Name anchors for links from outside: `#research`, `#publications`,
-`#photography`, `#contact` (`.anchor` spans).
+Sections carry name ids since 2026-12-18: `#top`, `#about`, `#research`,
+`#teaching`, `#projects`, `#experience`, `#photography`, `#contact`, plus a
+`#publications` `.anchor` span. Nav, scroll-spy (`data-spy`) and every
+in-page link use these. The old `#sheet-02`..`#sheet-08` ids survive as
+`.anchor` spans so links shared before the change still land.
 
 **Cross-page links use stable name-based anchors** (`#contact`), never
 `#sheet-NN`. Renumbering sections silently redirected the teaching page's

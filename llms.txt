@@ -7,7 +7,7 @@
 
 The site is a single page organized as seven named sections:
 About (bio, education, honours and awards), Research (agenda and publications),
-Teaching (courses and duties), Projects, Experience (industry work and skills),
+Teaching (courses and duties), Projects, Industry Experience (internship, attachment, visits),
 a short Photography band linking to /photography/, and Contact.
 
 ## Key facts

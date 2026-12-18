@@ -26,7 +26,7 @@ js/lib/lenis.min.js   smooth scrolling
 
 assets/fonts/         self-hosted woff2 (Fraunces, Inter, IBM Plex Mono, latin subset)
 assets/img/           every image as .jpg + .avif + .webp, most with an 800px tier
-assets/og.jpg         social share card
+assets/og-v2.jpg      social share card (bump -vN when regenerated: /assets is cached immutable)
 
 Mostofa-Habib-Fardin-CV.pdf
                       at the repo root ON PURPOSE — inside /assets/ it would inherit
@@ -43,7 +43,7 @@ tools/
   build-images.mjs    emit .avif/.webp + an 800px tier beside every assets/img/*.jpg
   build-html.mjs      wrap every <img> in <picture> with avif/webp sources
   build-srcset.mjs    add the 800w tier + sizes to every <picture>
-  build-og.mjs        regenerate assets/og.jpg
+  build-og.mjs        regenerate assets/og-v2.jpg
 
 DESIGN.md             the design system: palette, contrast, accent rules, do-nots
 HANDOFF.md            running log of what happened, for AI continuity (local only)

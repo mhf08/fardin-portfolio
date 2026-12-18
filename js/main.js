@@ -152,6 +152,30 @@
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach(function (el) { revealer.observe(el); });
 
+  /* ---------- Phone-only folds (Honours, Skills) ----------
+     Markup ships open so no-JS readers get everything. Here they close at
+     phone width and reopen when the viewport grows; a reader's own tap
+     still works in between. Counts are filled from the content so the
+     summary never goes stale when an award or skill group is added. */
+  var folds = document.querySelectorAll("[data-mfold]");
+  if (folds.length) {
+    var phone = matchMedia("(max-width: 640px)");
+    var syncFolds = function () { folds.forEach(function (d) { d.open = !phone.matches; }); };
+    syncFolds();
+    if (phone.addEventListener) phone.addEventListener("change", syncFolds);
+    folds.forEach(function (d) {
+      var n = d.querySelector(".mfold__n");
+      if (!n) return;
+      var awards = d.querySelectorAll(".honours__list > li").length;
+      var certs = d.querySelectorAll(".honours__certs > li").length;
+      var areas = d.querySelectorAll(".bom__group").length;
+      var photos = d.querySelectorAll(".carousel__slide").length;
+      if (awards) n.textContent = awards + " awards · " + certs + " certificates & roles";
+      else if (areas) n.textContent = areas + " areas";
+      else if (photos) n.textContent = String(photos);
+    });
+  }
+
   /* ---------- Mobile menu ---------- */
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("site-nav");
@@ -438,7 +462,10 @@
      Plenty of visitors have no desktop mail client, and on Windows a mailto
      handler mis-registered to a browser just opens that browser's start page.
      Copying always works. The href stays a real mailto so the link keeps its
-     semantics, its right-click menu, and its behaviour where a client exists. */
+     semantics, its right-click menu, and its behaviour where a client exists.
+     Scope: the written-out addresses in #contact (they carry a "Click to copy"
+     title). The "Email Me" button has no title, so it stays a plain mailto.
+     Until 2026-12-18 this selected ".contact a", which matched nothing. */
   var copiedEl = document.querySelector(".contact__copied");
   var copyTimer;
 
@@ -465,7 +492,7 @@
     return ok;
   }
 
-  document.querySelectorAll('.contact a[href^="mailto:"]').forEach(function (a) {
+  document.querySelectorAll('#contact a[href^="mailto:"][title]').forEach(function (a) {
     a.addEventListener("click", function (ev) {
       var addr = a.getAttribute("href").replace(/^mailto:/, "").split("?")[0];
       ev.preventDefault();

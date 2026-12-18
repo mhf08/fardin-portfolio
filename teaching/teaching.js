@@ -67,6 +67,11 @@
     );
   }
 
+  // "IPE 331" -> "ipe-331". The homepage course table links to /teaching/#ipe-331.
+  function slug(code) {
+    return String(code || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
   function courseCard(c) {
     var mats = Array.isArray(c.materials) ? c.materials : [];
     var body = mats.length
@@ -80,7 +85,7 @@
     // Native <details> gives us the collapse for free — no inline script, keyboard
     // and screen-reader accessible. Collapsed by default so a long list stays scannable.
     return (
-      '<details class="course">' +
+      '<details class="course" id="' + slug(c.code) + '">' +
       '<summary class="course__head">' +
       '<span class="course__headmain">' +
       '<span class="course__title"><span class="course__code mono">' + esc(c.code) + "</span>" + esc(c.title) + count + "</span>" +
@@ -117,6 +122,20 @@
           details.forEach(function (d) { d.open = open; });
         });
       });
+
+      // Deep link from the homepage: open that course and bring it into view.
+      // The cards are built after load, so the browser's own hash jump has
+      // already missed them; do it by hand.
+      function openFromHash() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var target = id && document.getElementById(id);
+        if (target && target.classList.contains("course")) {
+          target.open = true;
+          target.scrollIntoView({ block: "start" });
+        }
+      }
+      openFromHash();
+      addEventListener("hashchange", openFromHash);
 
       if (stamp) {
         var when = latestDate(courses) || (data.updated ? new Date(data.updated) : null);

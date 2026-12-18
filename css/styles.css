@@ -207,7 +207,7 @@ picture { display: contents; }
 .site-nav ul { display: flex; gap: clamp(0.75rem, 2vw, 1.75rem); list-style: none; margin: 0; padding: 0; }
 .site-nav a {
   font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.005em;
-  text-decoration: none; color: var(--ink-soft);
+  text-decoration: none; color: var(--ink-soft); white-space: nowrap;
   padding: 0.4rem 0;
   background-image: linear-gradient(var(--brass-bright), var(--brass-bright));
   background-size: 0% 1px; background-position: left bottom; background-repeat: no-repeat;
@@ -563,6 +563,28 @@ main { padding-left: var(--ruler-w); }
 .xp__list li::before {
   content: "—"; position: absolute; left: 0; color: var(--brass-bright);
 }
+/* Teaching section (since 2026-12-18): note, board link, course table */
+.teach__note { margin: 1.5rem 0 0; max-width: 68ch; color: var(--ink); font-size: 1.02rem; line-height: 1.65; }
+.teach__ask { margin: 0.9rem 0 0; font-size: 0.92rem; font-weight: 600; }
+.teach__ask a { color: var(--brass); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--brass) 35%, transparent); }
+.teach__ask a:hover, .teach__ask a:focus-visible { border-color: var(--brass); }
+/* Courses taught: grouped, dense, grows by rows of a grid, not by table height.
+   Each course links to its materials (/teaching/#ipe-331 opens that course). */
+.clist { margin-top: 2rem; }
+.clist__h { color: var(--brass); font-size: 0.78rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); margin: 0 0 0.4rem; }
+.clist__group { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line-soft); }
+.clist__group:last-child { border-bottom: 0; }
+.clist__k { margin: 0; padding-top: 0.3rem; font-size: 0.82rem; }
+.clist__ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 1.5rem; }
+.clist__ul a { display: block; padding: 0.3rem 0; color: var(--ink); text-decoration: none; font-size: 0.93rem; line-height: 1.45; }
+.clist__ul a:hover, .clist__ul a:focus-visible { color: var(--brass); }
+.clist__code { font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 0.35rem; white-space: nowrap; }
+.clist__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .clist__group { grid-template-columns: 1fr; }
+  .clist__k { padding-top: 0.2rem; }
+  .clist__ul a { padding: 0.45rem 0; }
+}
 .xp__link { margin-top: 1.5rem; font-size: 0.92rem; font-weight: 500; }
 .xp__link a { color: var(--brass); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s ease; }
 .xp__link a:hover { border-color: var(--brass); }
@@ -596,7 +618,7 @@ main { padding-left: var(--ruler-w); }
 .case__grid--flip .case__text { order: 2; }
 .case__grid--flip .carousel { order: 1; }
 
-.case__step + .case__step { margin-top: 1.75rem; }
+.case__step + .case__step, .mfold--case > .case__step:first-of-type { margin-top: 1.75rem; }
 .case__step h4 { color: var(--ink-soft); font-size: 0.7rem; margin-bottom: 0.5rem; }
 .case__step p { color: var(--ink-soft); }
 .case__step strong { color: var(--ink); font-weight: 600; }
@@ -720,6 +742,37 @@ main { padding-left: var(--ruler-w); }
    A CV-style list. Event photos and certificates open in the lightbox from
    a text link instead of sitting inline. */
 .honours { margin-top: clamp(3rem, 7vh, 4.5rem); }
+
+/* Phone-only fold (since 2026-12-18). Honours and Skills are wrapped in
+   <details data-mfold open>. Above 640px the summary is hidden and main.js keeps
+   them open, so the wrapper is invisible. At 640px and below main.js closes them
+   and the summary becomes a tappable row, keeping Research within reach.
+   Without JS they stay open everywhere. */
+.mfold > .mfold__sum { display: none; }
+@media (max-width: 640px) {
+  .mfold { margin-top: 2.25rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .mfold + .mfold { margin-top: 0; border-top: 0; }
+  .mfold > .mfold__sum {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem;
+    list-style: none; cursor: pointer; padding: 1rem 0; min-height: 44px;
+  }
+  .mfold > .mfold__sum::-webkit-details-marker { display: none; }
+  .mfold__t { color: var(--brass); font-size: 0.78rem; }
+  .mfold__n { font-size: 0.82rem; }
+  .mfold__more, .mfold__less {
+    margin-left: auto; font-size: 0.82rem; font-weight: 600; color: var(--ink);
+  }
+  .mfold__more::after { content: " +"; }
+  .mfold__less::after { content: " \2212"; }
+  .mfold__less, .mfold[open] .mfold__more { display: none; }
+  .mfold[open] .mfold__less { display: inline; }
+  .mfold > .honours, .mfold > .xp-skills { margin-top: 0.5rem; padding-bottom: 1.5rem; }
+  .mfold > .xp-skills > .record__h:first-child { display: none; }
+  /* Inline folds inside a project case / an experience entry: lighter, no outer rule */
+  .mfold--case, .mfold--media { margin-top: 1.5rem; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .mfold--case > .case__step:first-of-type { margin-top: 0.25rem; }
+  .mfold--case > .case__step:last-child, .mfold--media > .carousel { margin-bottom: 1.25rem; }
+}
 .honours__list { list-style: none; margin: 0; padding: 0; }
 .honours__list > li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line-soft); }
 .honours__list > li:first-child { padding-top: 0; }
